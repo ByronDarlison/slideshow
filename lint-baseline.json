@@ -1,0 +1,47 @@
+[
+  {
+    "tool": "eslint",
+    "file": "decks/eoa-cash/test-content.cjs",
+    "rule": "no-useless-escape",
+    "count": 1,
+    "issue": "ByronDarlison/ai-config#2556",
+    "expires": "2027-03-31",
+    "reason": "Existing finding on main on 20-Dec-2026, recorded by Work Card software-engine#777; fix under the owning issue."
+  },
+  {
+    "tool": "prettier",
+    "file": "decks/eoa-cash/test-content.cjs",
+    "rule": "unformatted",
+    "count": 1,
+    "issue": "ByronDarlison/ai-config#2556",
+    "expires": "2027-03-31",
+    "reason": "Existing finding on main on 20-Dec-2026, recorded by Work Card software-engine#777; fix under the owning issue."
+  },
+  {
+    "tool": "prettier",
+    "file": "decks/eoa-cash/test-responsive.cjs",
+    "rule": "unformatted",
+    "count": 1,
+    "issue": "ByronDarlison/ai-config#2556",
+    "expires": "2027-03-31",
+    "reason": "Existing finding on main on 20-Dec-2026, recorded by Work Card software-engine#777; fix under the owning issue."
+  },
+  {
+    "tool": "prettier",
+    "file": "framework/js/slideshow.js",
+    "rule": "unformatted",
+    "count": 1,
+    "issue": "ByronDarlison/ai-config#2556",
+    "expires": "2027-03-31",
+    "reason": "Existing finding on main on 20-Dec-2026, recorded by Work Card software-engine#777; fix under the owning issue."
+  },
+  {
+    "tool": "shellcheck",
+    "file": "scripts/vendor-framework.sh",
+    "rule": "SC1007",
+    "count": 1,
+    "issue": "ByronDarlison/ai-config#2556",
+    "expires": "2027-03-31",
+    "reason": "Existing finding on main on 20-Dec-2026, recorded by Work Card software-engine#777; fix under the owning issue."
+  }
+]
