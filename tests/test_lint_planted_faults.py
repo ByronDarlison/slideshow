@@ -10,17 +10,6 @@ from pathlib import Path
 import pytest
 
 ROOT = Path(__file__).resolve().parents[1]
-LINT_FILES = {
-    ".github/workflows/lint.yml",
-    ".prettierignore",
-    "lint-baseline.json",
-    "lint/.gitignore",
-    "lint/eslint.config.mjs",
-    "lint/package-lock.json",
-    "lint/package.json",
-    "scripts/lint.sh",
-    "tests/test_lint_planted_faults.py",
-}
 
 
 @pytest.fixture
@@ -33,14 +22,13 @@ def lint_copy(tmp_path):
     ):
         pytest.skip("Lint proof requires npm ci --prefix lint")
     if any(
-        not shutil.which(tool) and not shutil.which("uvx") for tool in ("shellcheck",)
+        not shutil.which(tool) and not shutil.which("uvx")
+        for tool in ("ruff", "shellcheck")
     ):
         pytest.skip("Lint proof requires the pinned native tools or uvx")
 
     listed = subprocess.check_output(["git", "ls-files", "--cached", "-z"], cwd=ROOT)
     files = set(os.fsdecode(listed).split("\0")) - {""}
-    # Also include the new lint files during the developer's pre-commit proof.
-    files.update(LINT_FILES)
     for filename in sorted(files):
         target = tmp_path / filename
         target.parent.mkdir(parents=True, exist_ok=True)
@@ -98,6 +86,18 @@ def test_clean_copy_passes(lint_copy):
     "case,filename,source,expected",
     [
         (
+            "ruff-undefined",
+            "lint-probe.py",
+            "print(undefined_lint_probe)\n",
+            "Unbaselined finding: ruff lint-probe.py F821",
+        ),
+        (
+            "ruff-format",
+            "lint-probe.py",
+            "value=1\n",
+            "Unbaselined finding: ruff-format lint-probe.py unformatted",
+        ),
+        (
             "shellcheck",
             "lint-probe.sh",
             '#!/usr/bin/env bash\nvalue="a b"\nprintf "%s\\n" $value\n',
@@ -145,9 +145,9 @@ def test_baseline_fault_fails(lint_copy, case):
     else:
         entries.append(
             {
-                "tool": "shellcheck",
-                "file": "lint-probe-stale.sh",
-                "rule": "SC2086",
+                "tool": "ruff",
+                "file": "lint-probe-stale.py",
+                "rule": "F821",
                 "count": 1,
                 "reason": "Planted stale finding",
                 "issue": "ByronDarlison/ai-config#2556",
@@ -157,7 +157,7 @@ def test_baseline_fault_fails(lint_copy, case):
     expected = (
         "Expired baseline:"
         if case == "expired"
-        else "Stale baseline: shellcheck lint-probe-stale.sh SC2086"
+        else "Stale baseline: ruff lint-probe-stale.py F821"
     )
     path.write_text(json.dumps(entries))
     status, output = run_lint(lint_copy, case)
