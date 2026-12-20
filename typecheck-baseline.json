@@ -1,0 +1,38 @@
+[
+  {
+    "tool": "tsc",
+    "file": "decks/eoa-cash/test-responsive.cjs",
+    "code": "TS2304",
+    "count": 2,
+    "reason": "Cannot find name 'BarcodeDetector' (2 occurrences).",
+    "issue": "ByronDarlison/slideshow#5",
+    "expires": "2027-03-31"
+  },
+  {
+    "tool": "tsc",
+    "file": "decks/eoa-cash/test-responsive.cjs",
+    "code": "TS2339",
+    "count": 10,
+    "reason": "Property 'offsetTop' does not exist on type 'Element' (2 occurrences). Property 'offsetHeight' does not exist on type 'Element'. Property 'click' does not exist on type 'Element' (7 occurrences).",
+    "issue": "ByronDarlison/slideshow#5",
+    "expires": "2027-03-31"
+  },
+  {
+    "tool": "tsc",
+    "file": "decks/eoa-cash/test-responsive.cjs",
+    "code": "TS2345",
+    "count": 2,
+    "reason": "Argument of type 'Element' is not assignable to parameter of type 'CanvasImageSource' (2 occurrences).",
+    "issue": "ByronDarlison/slideshow#5",
+    "expires": "2027-03-31"
+  },
+  {
+    "tool": "tsc",
+    "file": "framework/js/slideshow.js",
+    "code": "TS2339",
+    "count": 4,
+    "reason": "Property 'dataset' does not exist on type 'Element' (4 occurrences).",
+    "issue": "ByronDarlison/slideshow#5",
+    "expires": "2027-03-31"
+  }
+]
